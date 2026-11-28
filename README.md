@@ -344,7 +344,7 @@ Join us in celebrating open source! Quality > quantity.
 
 ## Authors & Core Leadership
 
-- **VIT Stellar Astronomy Club** — [Official Website](https://vitstellar.in/) • [VIT Vellore](https://vit.ac.in/)
+- **VIT Stellar Astronomy Club** — [Official Website](https://vitstellar.vercel.app/) • [VIT Vellore](https://vit.ac.in/)
 - **Founding Leadership**: Kritik Kumar (Co-Founder & Chair 2020)
 - **Tenure Leadership**: Aniket Rai, Vishwajith Prabhakar, Devangi Arora, Subhra Dey, and the executive board members.
 
