@@ -35,6 +35,10 @@
     />
     <meta name="twitter:image" content="/assets/hero/Center.webp" />
 
+    <!-- Preload hero critical images for instant LCP -->
+    <link rel="preload" as="image" href="/assets/hero/stellar.webp" type="image/webp" />
+    <link rel="preload" as="image" href="/assets/hero/Center.webp" type="image/webp" />
+
     <!-- Google Fonts — loaded as <link> so the browser can preconnect and
          prioritise font fetching instead of blocking on CSS @import parsing -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -48,9 +52,11 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/icon?family=Material+Icons+Round"
     />
+
+    <link rel="preconnect" href="https://bffiikwxbdbjxdqhxedk.supabase.co" crossorigin />
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

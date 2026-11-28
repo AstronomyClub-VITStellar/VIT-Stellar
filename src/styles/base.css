@@ -1,0 +1,111 @@
+/* Base / global: page shell, shared section wrapper, scrollbar hiding */
+
+html, body, #root {
+          margin: 0;
+          padding: 0;
+          height: 100%;
+          overflow: hidden;
+          background: #0f0f11 !important;
+          color: #ffffff !important;
+          color-scheme: dark !important;
+        }
+
+.tg-landing{
+
+  --bg: #0f0f11;
+  --panel: #1c1c1e;
+  --panel-2: rgba(255,255,255,0.04);
+  --panel-3: rgba(255,255,255,0.08);
+  --border: rgba(255,255,255,0.1);
+  --border-2: rgba(255,255,255,0.14);
+  --text: #ffffff;
+  --text-dim: #c4c4c9;
+  --text-dimmer: #9a9aa5;
+  --accent: #eef0e4;
+  --accent-dim: rgba(255,255,255,0.12);
+  --radius-lg: 14px;
+  --green: #74e08a;
+  --green-bg: rgba(116,224,138,0.15);
+  --orange: #f5a64d;
+  --orange-bg: rgba(245,166,77,0.15);
+  --purple: #a98ce8;
+  --purple-bg: rgba(169,140,230,0.15);
+  --red: #ef6a5f;
+  --red-bg: rgba(239,106,95,0.15);
+
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  box-sizing: border-box;
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  /* Hide scrollbar for IE, Edge and Firefox */
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.tg-landing::-webkit-scrollbar {
+  display: none;
+}
+
+.tg-landing *{ box-sizing: border-box; }
+
+.tg-content{
+  position: relative;
+  z-index: 1;
+}
+
+.tg-landing .material-icons-round{
+  font-family: 'Material Icons Round';
+  font-weight: normal;
+  font-style: normal;
+  display: inline-block;
+  line-height: 1;
+  text-transform: none;
+  letter-spacing: normal;
+  white-space: nowrap;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.shell {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.shell-narrow{
+  max-width: 1560px;
+}
+
+.shell-board-app{
+  max-width: 1400px;
+}
+
+.section {
+  padding: 56px 0;
+  border-top: 1px solid var(--border, rgba(255,255,255,0.1));
+  scroll-margin-top: 68px;
+}
+
+.card-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 16.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: #ffffff;
+  margin-bottom: 24px;
+  flex-grow: 1;
+}
+
+@media (max-width: 480px) {
+  .section{ padding: 40px 0; }
+}
+
+::selection{ background: var(--accent-dim, rgba(255,255,255,0.12)); }

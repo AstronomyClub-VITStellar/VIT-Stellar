@@ -1,0 +1,843 @@
+/* Board Application section (board-app-* is also reused by Fest, Merchandise and Recruitments forms) */
+
+.board-app-status-countdown {
+  margin: 6px 0 2px;
+}
+
+.board-app-header{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.board-app-icon-circle{
+  width: 52px;
+  height: 52px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 0 16px;
+  color: #fff;
+}
+
+.board-app-icon-circle .material-icons-round{ font-size: 24px; }
+
+.board-app-heading{
+  font-family: 'Poppins', sans-serif;
+  font-weight: 800;
+  font-size: 38px;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--text, #f4f4f6);
+  margin: 0;
+}
+
+.board-app-tabbar-row{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 0 0 24px;
+}
+
+.board-app-tabbar-row .board-app-tabbar{
+  margin: 0;
+}
+
+.board-app-note-box{
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: 480px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border, rgba(255,255,255,0.1));
+  color: var(--text-dimmer, #9a9aa5);
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.board-app-note-box .material-icons-round{
+  font-size: 17px;
+  color: var(--text, #f4f4f6);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.board-app-note-box strong{
+  color: var(--text, #f4f4f6);
+  font-weight: 700;
+}
+
+@media (max-width: 700px) {
+  .board-app-note-box{ max-width: 100%; }
+}
+
+.board-app-tabbar{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: fit-content;
+  margin: 0 0 24px;
+  padding: 6px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border, rgba(255,255,255,0.1));
+}
+
+.board-app-tab{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: var(--text-dimmer, #9a9aa5);
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 13.5px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+  white-space: nowrap;
+}
+
+.board-app-tab .material-icons-round{ font-size: 17px; }
+
+.board-app-tab:hover{ color: var(--text, #fff); }
+
+.board-app-tab.active{
+  background: #000;
+  color: #fff;
+}
+
+.board-app-card{
+  width: 100%;
+  border-radius: 0;
+  background: var(--bg);
+  border: 1px solid rgba(255,255,255,0.35);
+  overflow: visible;
+}
+
+.board-app-table{
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  border-radius: 0;
+}
+
+.board-app-detail-item{
+  border-top: 1px solid rgba(255,255,255,0.35);
+}
+
+.board-app-detail-item:first-child{
+  border-top: none;
+}
+
+.board-app-detail-label{
+  width: 34%;
+  vertical-align: middle;
+  padding: 18px 28px;
+  background: rgba(255,255,255,0.035);
+  color: var(--text, #f4f4f6);
+  font-family: 'Stara-Medium', 'Stara', 'Poppins', sans-serif;
+  font-weight: 500;
+  font-size: 13.5px;
+  letter-spacing: 0.02em;
+  border-right: 1px solid rgba(255,255,255,0.35);
+}
+
+.board-app-detail-value{
+  vertical-align: middle;
+  background: rgba(255,255,255,0.015);
+}
+
+.board-app-detail-input{
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 18px 28px;
+  color: var(--text, #fff);
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  outline: none;
+}
+
+.board-app-detail-input::placeholder{ color: var(--text-dimmer, #9a9aa5); }
+
+.board-app-detail-value:focus-within{ background: rgba(255,255,255,0.045); }
+
+.board-app-field-error{
+  margin: 0;
+  padding: 0 28px 14px;
+  color: var(--red, #ef6a5f);
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+}
+
+/* Input + live availability status share one row, so the status
+   text sits inline with the typed value instead of dropping below. */
+.board-app-input-row{
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.board-app-input-row .board-app-detail-input{
+  flex: 1 1 auto;
+  min-width: 120px;
+  width: auto;
+}
+
+.board-app-inline-status{
+  flex: 0 0 auto;
+  padding: 0 28px 0 10px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.board-app-inline-status--checking{ color: var(--text-dimmer, #9a9aa5); }
+
+.board-app-inline-status--available{ color: var(--green, #3fb27f); }
+
+.board-app-inline-status--taken{ color: var(--red, #ef6a5f); }
+
+.board-app-detail-textarea{
+  display: block;
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 18px 28px;
+  color: var(--text, #fff);
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.5;
+  outline: none;
+  resize: vertical;
+  min-height: 90px;
+}
+
+.board-app-detail-textarea::placeholder{ color: var(--text-dimmer, #9a9aa5); }
+
+.board-app-detail-empty{
+  width: 100%;
+  padding: 40px 28px;
+  text-align: center;
+  color: var(--text-dimmer, #9a9aa5);
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.board-app-detail-value--select{
+  position: relative;
+}
+
+.select-dropdown,
+.board-pref-dropdown{
+  position: relative;
+  width: 100%;
+}
+
+.select-dropdown-trigger,
+.board-pref-trigger{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 18px 28px;
+  color: var(--text, #fff);
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  text-align: left;
+  outline: none;
+  cursor: pointer;
+}
+
+.select-dropdown-placeholder,
+.board-pref-placeholder{
+  color: var(--text-dimmer, #9a9aa5);
+}
+
+.select-dropdown-chevron,
+.board-pref-chevron{
+  font-size: 18px;
+  line-height: 1;
+  flex: 0 0 auto;
+  color: var(--text-dimmer, #9a9aa5);
+  transition: transform 0.2s ease;
+}
+
+.select-dropdown-chevron.open,
+.board-pref-chevron.open{
+  transform: rotate(180deg);
+}
+
+.select-dropdown-menu,
+.board-pref-menu{
+  position: absolute;
+  top: calc(100% + 1px);
+  left: 0;
+  right: 0;
+  z-index: 20;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 320px;
+  overflow-y: auto;
+  border-radius: 0;
+  background: var(--bg, #111114);
+  border: 1px solid rgba(255,255,255,0.35);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.45);
+}
+
+.select-dropdown-menu.drop-up,
+.board-pref-menu.drop-up{
+  top: auto;
+  bottom: calc(100% + 1px);
+}
+
+.select-dropdown-option,
+.board-pref-option{
+  display: block;
+  width: 100%;
+  padding: 14px 28px;
+  border-radius: 0;
+  border: none;
+  border-top: 1px solid rgba(255,255,255,0.35);
+  background: transparent;
+  color: var(--text, #f4f4f6);
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.select-dropdown-menu li:first-child .select-dropdown-option,
+.board-pref-menu li:first-child .board-pref-option{
+  border-top: none;
+}
+
+.select-dropdown-option:hover,
+.board-pref-option:hover{
+  background: rgba(255,255,255,0.08);
+}
+
+.select-dropdown-option.active,
+.board-pref-option.active{
+  background: rgba(255,255,255,0.14);
+  color: var(--purple, #a98ce8);
+}
+
+.board-app-outer-card{
+  width: 100%;
+  border-radius: 0;
+  border: 1px solid rgba(255,255,255,0.35);
+  background: rgba(255,255,255,0.015);
+  padding: 22px;
+}
+
+.board-app-label-row{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.roles-responsibilities-modal{
+  width: min(94vw, 1100px);
+  max-width: min(94vw, 1100px);
+  height: min(90vh, 850px);
+  display: flex;
+  flex-direction: column;
+}
+
+.roles-responsibilities-pdf{
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  margin-top: 24px;
+  border: none;
+  border-radius: 6px;
+  background: #fff;
+}
+
+@media (max-width: 560px) {
+  .roles-responsibilities-modal{ width: 94vw; height: 85vh; }
+}
+
+.board-app-outer-footer{
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 20px;
+}
+
+.board-app-back-btn{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 26px;
+  border-radius: 999px;
+  border: 1px solid var(--border-2, rgba(255,255,255,0.14));
+  background: transparent;
+  color: var(--text, #fff);
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s ease, opacity 0.2s ease;
+}
+
+.board-app-back-btn:hover{ background: rgba(255,255,255,0.08); }
+
+.board-app-back-btn .material-icons-round{ font-size: 18px; }
+
+.board-app-next-btn{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 26px;
+  border-radius: 999px;
+  border: none;
+  background: #fff;
+  color: #0b0b0d;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.board-app-next-btn:hover{ opacity: 0.85; }
+
+.board-app-next-btn .material-icons-round{ font-size: 18px; }
+
+.board-app-next-btn:disabled{
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.board-app-next-btn:disabled:hover{ opacity: 0.35; }
+
+.board-app-submitted-msg{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 26px;
+  border-radius: 999px;
+  background: var(--green-bg, rgba(116,224,138,0.15));
+  color: var(--green, #74e08a);
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.board-app-submitted-msg .material-icons-round{ font-size: 18px; }
+
+@media (max-width: 560px) {
+  .board-app-heading{ font-size: 26px; }
+
+  .board-app-tabbar-row{
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .board-app-tabbar{
+    flex-direction: column;
+    width: 100%;
+    border-radius: 16px;
+    align-items: stretch;
+  }
+
+  .board-app-tab{ width: 100%; justify-content: center; padding: 11px 14px; font-size: 12.5px; }
+
+  .board-app-table, .board-app-table tbody{ display: block; width: 100%; }
+
+  .board-app-detail-item{ display: block; width: 100%; }
+
+  .board-app-detail-label,
+  .board-app-detail-value{ display: block; width: 100%; }
+
+  .board-app-detail-label{
+    padding: 0.75rem 1rem;
+    font-size: 0.75rem;
+    border-right: none;
+    border-bottom: 1px solid rgba(255,255,255,0.35);
+  }
+
+  .board-app-detail-input,
+  .select-dropdown-trigger,
+  .board-pref-trigger{ padding: 0.85rem 1rem; }
+
+  .board-app-field-error{ padding: 0 1rem 0.85rem; }
+
+  .board-app-inline-status{ padding: 4px 1rem 0; flex-basis: 100%; }
+
+  .board-app-outer-card{ padding: 14px; }
+
+  .board-app-next-btn{ padding: 11px 20px; font-size: 13px; }
+
+  .board-app-back-btn{ padding: 11px 20px; font-size: 13px; }
+}
+
+.board-app-status-card{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+  padding: 88px 40px;
+  border: 1px solid rgba(255,255,255,0.35);
+  background: rgba(255,255,255,0.015);
+}
+
+.board-app-status-icon{
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  margin-bottom: 8px;
+}
+
+.board-app-status-icon .material-icons-round{ font-size: 26px; }
+
+.board-app-status-title{
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  color: var(--text, #f4f4f6);
+  margin: 0;
+}
+
+.board-app-status-sub{
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  font-size: 14.5px;
+  color: var(--text-dimmer, #9a9aa5);
+  margin: 0;
+}
+
+@media (max-width: 560px) {
+  .board-app-status-card{ padding: 56px 24px; }
+
+  .board-app-status-title{ font-size: 20px; }
+}
+
+.board-app-slots-table{
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.board-app-slots-table th,
+.board-app-slots-table td{
+  text-align: left;
+  padding: 16px 22px;
+  border-bottom: 1px solid rgba(255,255,255,0.35);
+  border-right: 1px solid rgba(255,255,255,0.35);
+  font-family: 'Poppins', sans-serif;
+  font-size: 13.5px;
+}
+
+.board-app-slots-table th:last-child,
+.board-app-slots-table td:last-child{
+  border-right: none;
+}
+
+/* Same header style as the recruitment schedule (.interview-table th) */
+.board-app-slots-table thead th{
+  color: var(--text, #f4f4f6);
+  background: rgba(255,255,255,0.035);
+  font-family: 'Stara-Medium', 'Stara', 'Poppins', sans-serif;
+  font-weight: 500;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.board-app-slots-table tbody td{
+  color: var(--text, #f4f4f6);
+  font-weight: 500;
+}
+
+.board-app-slots-table tbody tr:last-child td{
+  border-bottom: none;
+}
+
+/* Interview slots column widths. nth-last-child(3) matches only the 3-column
+   slots table, so the 4-column results table is not affected. */
+@media (min-width: 701px) {
+  .board-app-slots-table th:first-child:nth-last-child(3){ width: 24%; }
+  .board-app-slots-table th:nth-child(2):nth-last-child(2){ width: 46%; }
+  .board-app-slots-table th:nth-child(3):nth-last-child(1){ width: 30%; }
+}
+
+@media (max-width: 700px) {
+  .board-app-slots-table{ display: block; overflow-x: auto; white-space: nowrap; }
+}
+
+.board-app-slots-group + .board-app-slots-group{
+  margin-top: 28px;
+}
+
+.board-app-slots-date-banner{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  padding: 18px 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.35);
+}
+
+.board-app-slots-date-center{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 17px;
+  color: var(--text, #f4f4f6);
+}
+
+.board-app-slots-date-arrow{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: opacity 0.2s ease, border-color 0.2s ease;
+}
+
+.board-app-slots-date-arrow .material-icons-round{ font-size: 20px; }
+
+.board-app-slots-date-arrow:hover:not(:disabled){
+  border-color: rgba(255, 255, 255, 0.8);
+}
+
+.board-app-slots-date-arrow:disabled{
+  opacity: 0.25;
+  cursor: default;
+}
+
+/* ── Modal, Instructions & Countdown ── */
+.board-app-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(6,6,8,0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 9999;
+  opacity: 0;
+  overflow: hidden;
+  transition: opacity 0.26s ease;
+}
+
+.board-app-modal-overlay.is-visible {
+  opacity: 1;
+}
+
+.board-app-modal {
+  position: relative;
+  box-sizing: border-box;
+  max-width: 1000px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: var(--bg, #0b0b0d);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 12px;
+  padding: 16px;
+  transform: scale(0.92) translateY(10px);
+  opacity: 0;
+  transition: transform 0.28s cubic-bezier(0.34, 1.4, 0.64, 1), opacity 0.24s ease;
+}
+
+.board-app-modal-overlay.is-visible .board-app-modal {
+  transform: scale(1) translateY(0);
+  opacity: 1;
+}
+
+.board-app-modal-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: #fff;
+  color: #0b0b0d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.35);
+  z-index: 2;
+}
+
+.board-app-modal-close .material-icons-round { font-size: 18px; }
+
+.board-app-modal-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.25);
+  background: transparent;
+  color: var(--text-dimmer, #9a9aa5);
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 10.5px;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  flex: none;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.board-app-modal-trigger .material-icons-round { font-size: 13px; }
+
+.board-app-modal-trigger:hover,
+.board-app-modal-trigger:focus-visible {
+  color: var(--text, #fff);
+  border-color: rgba(255,255,255,0.5);
+}
+
+.board-app-instructions-box {
+  border: 1px solid rgba(255,255,255,0.35);
+  background: linear-gradient(rgba(255,255,255,0.03), rgba(255,255,255,0.03)), var(--bg);
+  padding: 18px 22px;
+  margin-bottom: 22px;
+}
+
+.board-app-instructions-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text, #fff);
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.01em;
+  margin-bottom: 10px;
+}
+
+.board-app-instructions-title .material-icons-round {
+  font-size: 18px;
+}
+
+.board-app-instructions-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.board-app-instructions-list li {
+  color: var(--text-dimmer, #9a9aa5);
+  font-family: 'Poppins', sans-serif;
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.board-app-countdown {
+  display: flex;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(4px);
+}
+
+.board-app-countdown-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 52px;
+  border-right: 1px solid rgba(255, 255, 255, 0.55);
+}
+
+.board-app-countdown-cell:last-child {
+  border-right: 0;
+}
+
+.board-app-countdown-num {
+  font-family: 'Anton', 'Poppins', sans-serif;
+  font-weight: 400;
+  font-size: 26px;
+  letter-spacing: 1px;
+  color: #fff;
+  text-align: center;
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.55);
+}
+
+.board-app-countdown-label {
+  font-family: 'Poppins', sans-serif;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #fff;
+  text-align: center;
+  padding: 6px 12px;
+}
+
+.board-app-submit-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.board-app-submit-error {
+  padding: 0;
+  margin: 0;
+  text-align: right;
+}
+
+@media (max-width: 560px) {
+  .board-app-modal { padding: 12px; }
+  .board-app-modal-trigger { margin-left: 0; margin-top: 6px; }
+  .board-app-countdown-cell { min-width: 24px; }
+  .board-app-countdown-num { font-size: 11px; padding: 4px 4px; letter-spacing: 0.3px; }
+  .board-app-countdown-label { font-size: 6px; padding: 3px 4px; letter-spacing: 0.3px; }
+}

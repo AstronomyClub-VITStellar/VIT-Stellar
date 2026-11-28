@@ -1,0 +1,1135 @@
+/* Fest section */
+
+.fest-wrap{
+  --purple: #a98ce8;
+  --purple-bg: rgba(169,140,230,0.15);
+  border-top: 1px solid var(--border, rgba(255,255,255,0.1));
+  /* Clears the fixed header pill (top:18px + 56px tall) plus the
+     "GRAVITAS 2026" announcement capsule docked under it, so the
+     smooth-scroll landing spot (triggered from the header nav)
+     leaves breathing room instead of tucking the fest content
+     right under the floating header. */
+  scroll-margin-top: 50px;
+}
+
+.fest-wrap .material-icons-round{
+  font-family: 'Material Icons Round';
+  font-weight: normal;
+  font-style: normal;
+  display: inline-block;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+}
+
+.fest-shell { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+.fest-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-radius: 0 0 32px 32px;
+  overflow: hidden;
+  background: transparent;
+}
+
+.fest-hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 96px 48px 64px;
+  display: flex;
+  justify-content: center;
+}
+
+.fest-hero-title { margin: 0; }
+
+.fest-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.fest-title-logo {
+  height: clamp(60px, 8vw, 110px);
+  width: auto;
+  flex-shrink: 0;
+}
+
+@keyframes fest-bob { 0%,100%{ transform: translateY(0);} 50%{ transform: translateY(4px);} }
+
+.fest-section {
+  padding: 96px 0;
+  /* Clears the fixed nav pill (top:18px + 56px tall) plus the
+     announcement capsule docked under it, so jumping here via the
+     header announcement link (e.g. "GRAVITAS 2026 CERTIFICATES")
+     lands with the section heading visible, not tucked underneath
+     the floating header. */
+  scroll-margin-top: 140px;
+}
+
+.fest-carousel-wrap { position: relative; }
+
+.fest-carousel-arrow { display: none; }
+
+.fest-mobile-dots { display: none; }
+
+.fest-carousel {
+  display: flex; gap: 24px;
+  justify-content: center;
+  overflow-x: auto;
+  padding: 4px 48px 20px;
+  scroll-snap-type: x proximity;
+  cursor: grab; user-select: none;
+  scrollbar-width: none;
+  touch-action: pan-y;
+}
+
+.fest-carousel::-webkit-scrollbar { display: none; }
+
+.fest-carousel.dragging { cursor: grabbing; }
+
+.fest-poc-card {
+  position: relative; flex: 0 0 auto;
+  width: 250px;
+  border-radius: 4px; overflow: hidden;
+  scroll-snap-align: start;
+  background: var(--bg);
+  border: 1px solid rgba(255,255,255,0.35);
+  cursor: pointer;
+  box-shadow: 0 24px 48px rgba(0,0,0,0.35);
+  transition: filter 0.3s ease, opacity 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+}
+
+.fest-poc-card.active {
+  border-color: var(--accent, #eef0e4);
+}
+
+.fest-poc-card.blurred {
+  filter: blur(2px);
+  opacity: 0.55;
+  transform: scale(0.98);
+}
+
+.fest-poc-photo {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 3.4;
+  overflow: hidden;
+  background: #d8d8d8;
+}
+
+.fest-poc-photo img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%; object-fit: cover;
+  pointer-events: none;
+}
+
+.fest-poc-body {
+  padding: 22px 24px 26px;
+}
+
+.fest-poc-name {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 19px;
+  color: var(--text, #f4f4f6);
+  margin: 0 0 4px;
+}
+
+.fest-poc-role {
+  font-family: 'Poppins', sans-serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 13px;
+  color: #6f9a4c;
+  margin: 0;
+}
+
+.fest-poc-contact {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 14px;
+  margin-left: auto;
+  color: var(--text, #f4f4f6);
+  text-decoration: none;
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.fest-poc-contact:hover {
+  opacity: 0.7;
+}
+
+.fest-poc-contact span {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  font-size: 12.5px;
+  color: var(--text, #f4f4f6);
+}
+
+@keyframes fest-pulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.08); }
+}
+
+.fest-premier-card {
+  position: relative;
+  border-radius: 0;
+  height: 300px;
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  background: var(--bg);
+  border: 1px solid rgba(255,255,255,0.35);
+  padding: 0;
+  overflow: hidden;
+}
+
+.fest-premier-media {
+  flex: 0 0 300px;
+  align-self: stretch;
+  border-right: 1px solid rgba(255,255,255,0.35);
+}
+
+.fest-premier-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.fest-premier-content {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.fest-premier-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 26px 16px;
+}
+
+.fest-premier-title {
+  font-family: 'Stara-Medium', 'Stara', 'Poppins', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: clamp(22px, 2.6vw, 30px);
+  line-height: 1.05;
+  color: var(--text, #f4f4f6);
+  margin: 0;
+}
+
+.fest-premier-subtitle {
+  font-family: 'Stara-Medium', 'Stara', 'Poppins', sans-serif;
+  font-weight: 500;
+  font-size: 12.5px;
+  letter-spacing: 0.02em;
+  color: var(--text-dimmer, #9a9aa5);
+  margin: 8px 0 0;
+}
+
+.fest-premier-tag {
+  flex-shrink: 0;
+  background: transparent;
+  color: var(--text, #f4f4f6);
+  font-family: 'Stara-Medium', 'Stara', 'Poppins', sans-serif;
+  font-weight: 500;
+  font-size: 11.5px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255,255,255,0.4);
+}
+
+.fest-premier-rule {
+  height: 1px;
+  background: rgba(255,255,255,0.35);
+  margin: 0;
+  width: 100%;
+}
+
+.fest-premier-sub {
+  color: var(--text, #f4f4f6);
+  font-family: 'Stara-Medium', 'Stara', 'Poppins', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0;
+  flex: 1 1 auto;
+  padding: 16px 26px 24px;
+}
+
+.fest-premier-info-row {
+  display: flex;
+  align-items: stretch;
+  flex: 0 0 auto;
+}
+
+.fest-premier-info-cell {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 18px 10px;
+  border-left: 1px solid rgba(255,255,255,0.35);
+  font-family: 'Stara-Medium', 'Stara', 'Poppins', sans-serif;
+  font-weight: 500;
+  font-size: 12.5px;
+  color: var(--text, #f4f4f6);
+  white-space: nowrap;
+}
+
+.fest-premier-info-cell:first-child { border-left: none; }
+
+.fest-premier-info-cell .material-icons-round {
+  font-size: 18px;
+  color: var(--text, #f4f4f6);
+  flex-shrink: 0;
+}
+
+.fest-premier-register-cell {
+  flex: 1 1 0;
+  text-decoration: none;
+  padding: 18px 20px;
+  color: var(--text, #f4f4f6);
+}
+
+.fest-premier-register-cell .material-icons-round { color: var(--text, #f4f4f6); font-size: 18px; }
+
+.fest-mobile-connector { display: none; }
+
+.fest-sponsors {
+  background: transparent;
+  padding: 48px 32px 0;
+  text-align: center;
+  overflow: hidden;
+}
+
+.fest-sponsors-heading {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: clamp(30px, 4.5vw, 48px);
+  letter-spacing: -0.01em;
+  color: var(--accent);
+  margin: 0;
+}
+
+.fest-sponsors-sub {
+  font-family: 'Poppins', sans-serif;
+  font-size: 14.5px;
+  color: var(--text-dim);
+  margin: 10px 0 36px;
+}
+
+/* Sponsor logo lit from below by a tubelight (--lit goes 0 -> 1 as the lamp flickers on) */
+.fest-sponsor-stage {
+  --lit: 0;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  padding: 24px 0 105px;
+}
+
+.fest-sponsor-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+
+.fest-sponsor-name {
+  font-family: 'Poppins', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.fest-sponsor-logo {
+  max-width: 260px;
+  max-height: 170px;
+  object-fit: contain;
+}
+
+.fest-sponsor-logo-link {
+  display: inline-flex;
+  cursor: pointer;
+}
+
+/* White tubelight (from ACM-VIT): bright edge sits on the bottom of the stage, light rises behind the logo */
+.fest-sponsor-light {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 85vw;
+  max-width: 1100px;
+  transform: translate(-50%, 50%) rotate(180deg);
+  opacity: 0;
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+  -webkit-mask-image: radial-gradient(circle, black 20%, transparent 75%);
+  mask-image: radial-gradient(circle, black 20%, transparent 75%);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+@media (max-width: 560px) {
+  .fest-sponsor-stage { padding-bottom: 60px; }
+  .fest-sponsor-logo { max-width: 200px; max-height: 130px; }
+  .fest-sponsor-light { width: 98vw; max-width: none; }
+}
+
+@media (max-width: 760px) {
+  .fest-hero-content { padding: 64px 22px 48px; }
+
+  .fest-section { padding: 64px 0; }
+
+  .fest-carousel { padding: 4px 22px 20px; }
+
+  .fest-shell { padding: 0 16px; }
+
+  .fest-premier-card { flex-direction: column; height: auto; }
+
+  .fest-premier-media {
+    flex: 0 0 auto;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    background: var(--bg);
+    border-right: none;
+    border-bottom: 1px solid rgba(255,255,255,0.35);
+  }
+
+  .fest-premier-media img { width: 100%; height: 100%; object-fit: contain; object-position: center; }
+
+  .fest-premier-top { padding: 20px 18px 16px; }
+
+  .fest-premier-sub { padding: 16px 18px; }
+
+  .fest-premier-title { font-size: 22px; }
+
+  .fest-premier-info-row { display: grid; grid-template-columns: 1fr 1fr; }
+
+  .fest-premier-info-cell {
+    flex: unset;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 11.5px;
+    border-left: 1px solid rgba(255,255,255,0.35);
+    border-top: 1px solid rgba(255,255,255,0.35);
+    padding: 16px 12px;
+  }
+
+  .fest-premier-info-cell:nth-child(odd) { border-left: none; }
+
+  .fest-premier-info-cell:nth-child(-n+2) { border-top: none; }
+
+  .fest-premier-info-cell:nth-child(2) { justify-content: center; }
+
+  .fest-premier-info-cell:nth-child(3) { justify-content: center; }
+
+  .fest-premier-register-cell { justify-content: center; align-items: center; padding: 16px 12px; }
+
+  .fest-mobile-connector {
+    display: flex;
+    justify-content: center;
+    padding-top: 20px;
+  }
+
+  .fest-mobile-line {
+    width: 2px;
+    height: 64px;
+    background: rgba(255,255,255,0.35);
+  }
+
+  .fest-mobile-dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 4px;
+  }
+
+  .fest-mobile-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    border: none;
+    padding: 0;
+    background: rgba(255,255,255,0.35);
+    cursor: pointer;
+    transition: background 0.2s ease, width 0.2s ease, border-radius 0.2s ease;
+  }
+
+  .fest-mobile-dot.active {
+    background: var(--purple, #a98ce8);
+    width: 22px;
+    border-radius: 5px;
+  }
+
+  .fest-carousel { justify-content: center; overflow: visible; padding: 4px 0 20px; }
+
+  .fest-poc-card.blurred { display: none; }
+
+  .fest-poc-card.active { width: min(260px, 72vw); }
+
+  .fest-carousel-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255,255,255,0.28);
+    background: rgba(255,255,255,0.06);
+    color: #fff;
+    z-index: 2;
+    cursor: pointer;
+  }
+
+  .fest-carousel-arrow .material-icons-round { font-size: 18px; }
+
+  .fest-carousel-arrow-left { left: 20px; }
+
+  .fest-carousel-arrow-right { right: 20px; }
+
+  .fest-sponsors-heading { font-size: 26px; }
+}
+
+.fest-star-rating{
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 18px 28px;
+}
+
+.fest-star-rating-stars{
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.fest-star-btn{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  padding: 2px;
+  cursor: pointer;
+  color: var(--text-dimmer, #9a9aa5);
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.fest-star-btn:hover,
+.fest-star-btn:focus-visible{
+  transform: scale(1.12);
+}
+
+.fest-star-btn .material-icons-round{
+  font-size: 30px;
+}
+
+.fest-star-btn.filled{
+  color: var(--accent, #eef0e4);
+}
+
+.fest-star-rating-label{
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  font-size: 13px;
+  color: var(--text-dimmer, #9a9aa5);
+}
+
+@media (max-width: 600px) {
+  .fest-star-rating{ padding: 16px 20px; }
+
+  .fest-star-btn .material-icons-round{ font-size: 26px; }
+}
+
+
+/* Shell container for Fest sub-sections */
+.shell-fest {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Fest Form Cards and Tables */
+.fest-outer-card {
+  border-radius: 0;
+  background: var(--card-bg, #111114);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  padding: 24px;
+}
+
+.fest-form-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 15.5px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 18px;
+  text-align: center;
+}
+
+.fest-form-heading .material-icons-round {
+  font-size: 20px;
+  color: var(--accent);
+}
+
+.fest-instructions-box {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+}
+
+.fest-instructions-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text, #fff);
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.01em;
+  margin-bottom: 10px;
+}
+
+.fest-instructions-title .material-icons-round {
+  font-size: 18px;
+}
+
+.fest-instructions-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fest-instructions-list li {
+  color: var(--text-dimmer, #9a9aa5);
+  font-family: 'Poppins', sans-serif;
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.fest-form-row {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.fest-card {
+  width: 100%;
+  border-radius: 0;
+  background: var(--bg);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  overflow: visible;
+}
+
+.fest-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  border-radius: 0;
+}
+
+.fest-detail-item {
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.fest-detail-item:first-child {
+  border-top: none;
+}
+
+.fest-detail-label {
+  width: 34%;
+  vertical-align: middle;
+  padding: 18px 28px;
+  background: rgba(255, 255, 255, 0.035);
+  color: var(--text, #f4f4f6);
+  font-family: 'Stara-Medium', 'Stara', 'Poppins', sans-serif;
+  font-weight: 500;
+  font-size: 13.5px;
+  letter-spacing: 0.02em;
+  border-right: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.fest-detail-value {
+  vertical-align: middle;
+  background: rgba(255, 255, 255, 0.015);
+}
+
+.fest-detail-value:focus-within {
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.fest-detail-value--select {
+  position: relative;
+}
+
+.fest-input-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.fest-input-row .fest-detail-input {
+  flex: 1 1 auto;
+  min-width: 120px;
+  width: auto;
+}
+
+.fest-detail-input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 18px 28px;
+  color: var(--text, #fff);
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  outline: none;
+}
+
+.fest-detail-input::placeholder {
+  color: var(--text-dimmer, #9a9aa5);
+}
+
+.fest-detail-textarea {
+  width: 100%;
+  min-height: 100px;
+  border: none;
+  background: transparent;
+  padding: 18px 28px;
+  color: var(--text, #fff);
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  outline: none;
+  resize: vertical;
+}
+
+.fest-detail-textarea::placeholder {
+  color: var(--text-dimmer, #9a9aa5);
+}
+
+.fest-inline-status {
+  flex: 0 0 auto;
+  padding: 0 28px 0 10px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.fest-inline-status--checking {
+  color: var(--text-dimmer, #9a9aa5);
+}
+
+.fest-inline-status--taken {
+  color: var(--red, #ef6a5f);
+}
+
+.fest-inline-status--available {
+  color: #6f9a4c;
+}
+
+.fest-field-error {
+  margin: 0;
+  padding: 0 28px 14px;
+  color: var(--red, #ef6a5f);
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+}
+
+.fest-confirm-row {
+  padding: 18px 28px;
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.fest-confirm-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  cursor: pointer;
+  color: var(--text, #fff);
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.fest-confirm-checkbox {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--accent, #fff);
+  cursor: pointer;
+}
+
+.fest-outer-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 20px;
+}
+
+.fest-submitted-msg {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  color: #6f9a4c;
+}
+
+.fest-submit-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.fest-submit-error {
+  padding: 0;
+  margin: 0;
+  text-align: right;
+}
+
+.fest-next-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 26px;
+  border-radius: 999px;
+  border: none;
+  background: #fff;
+  color: #0b0b0d;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.fest-next-btn:hover {
+  opacity: 0.85;
+}
+
+.fest-next-btn .material-icons-round {
+  font-size: 18px;
+}
+
+.fest-next-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.fest-next-btn:disabled:hover {
+  opacity: 0.35;
+}
+
+/* Fest Modal */
+.fest-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(6px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.fest-modal-overlay.is-visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.fest-modal {
+  position: relative;
+  background: var(--bg);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+  transform: translateY(16px) scale(0.97);
+  transition: transform 0.25s ease;
+}
+
+.fest-modal-overlay.is-visible .fest-modal {
+  transform: translateY(0) scale(1);
+}
+
+.fest-cert-modal {
+  width: 85vw;
+  max-width: 900px;
+  height: 80vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.fest-pdf-frame {
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.fest-modal-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 2;
+  transition: background 0.2s ease;
+}
+
+.fest-modal-close:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* Fest Timeline */
+.fest-timeline{
+  position: relative;
+  width: auto;
+  max-width: 100%;
+  height: 96px;
+  margin: 24px auto 0;
+}
+
+.fest-timeline-single{
+  position: relative;
+  width: 2px;
+  height: 0;
+  margin: 0 auto;
+}
+
+.fest-timeline-single::after{
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2px;
+  height: 48px;
+  background: rgba(255,255,255,0.35);
+}
+
+.fest-timeline-fork{
+  position: relative;
+  width: auto;
+  max-width: 100%;
+  height: 0;
+  margin: 0 auto;
+}
+
+.fest-timeline-fork-trunk{
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 24px;
+  background: rgba(255,255,255,0.35);
+}
+
+.fest-timeline-fork-bar{
+  position: absolute;
+  top: 24px;
+  left: 125px;
+  right: 125px;
+  height: 2px;
+  background: rgba(255,255,255,0.35);
+}
+
+.fest-timeline-fork-branch{
+  position: absolute;
+  top: 24px;
+  width: 2px;
+  height: 24px;
+  transform: translateX(-50%);
+  background: rgba(255,255,255,0.35);
+}
+
+.fest-timeline-line{
+  position: absolute;
+  top: 74px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: rgba(255,255,255,0.35);
+  z-index: 0;
+}
+
+.fest-timeline-end{
+  position: absolute;
+  top: -24px;
+  width: 2px;
+  height: 98px;
+  background: rgba(255,255,255,0.35);
+  z-index: 0;
+}
+
+.fest-timeline-end-left{ left: 0; }
+.fest-timeline-end-right{ right: 0; }
+
+.fest-timeline-item{
+  position: absolute;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+.fest-timeline-marker{
+  position: relative;
+  z-index: 2;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: #fff;
+  flex: none;
+  transition: background 0.2s ease;
+}
+
+.fest-timeline-marker.active{
+  background: var(--purple, #a98ce8);
+}
+
+.fest-timeline-connector{
+  position: absolute;
+  top: 74px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 70px;
+  background: rgba(255,255,255,0.35);
+  z-index: 0;
+}
+
+.fest-timeline-label{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 44px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  color: #fff;
+  line-height: 1.3;
+  white-space: nowrap;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .fest-timeline { display: none; }
+  .fest-timeline-single { display: none; }
+  .fest-timeline-fork { display: none; }
+}
+
+@media (max-width: 760px) {
+  .fest-table,
+  .fest-table tbody,
+  .fest-detail-item {
+    display: block;
+    width: 100%;
+  }
+
+  .fest-detail-label {
+    display: block;
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+    padding: 14px 20px 8px;
+  }
+
+  .fest-detail-value {
+    display: block;
+    width: 100%;
+  }
+
+  .fest-detail-input,
+  .fest-detail-textarea {
+    padding: 14px 20px;
+  }
+
+  .fest-field-error {
+    padding: 0 20px 12px;
+  }
+
+  .fest-confirm-row {
+    padding: 16px 20px;
+  }
+
+  .fest-outer-card {
+    padding: 14px;
+  }
+
+  .fest-cert-modal {
+    width: 94vw;
+    height: 85vh;
+  }
+}

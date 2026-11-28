@@ -1,0 +1,696 @@
+/* Merchandise section (also size chart + screenshot upload used by other forms) */
+
+.merch-drop-card {
+  margin: 24px auto 32px;
+  max-width: 900px;
+  border-radius: 0;
+  overflow: hidden;
+  border: 0;
+}
+
+.merch-drop-banner {
+  position: relative;
+  aspect-ratio: 1536 / 910;   /* fallback only — overridden inline by bannerRatio once the active image loads */
+  width: 100%;
+  display: flex;
+  background: #0f0f11;
+}
+
+.merch-drop-banner-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* was: cover */
+}
+
+.merch-drop-banner-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.25) 45%, rgba(0,0,0,0.45) 100%);
+}
+
+.merch-drop-banner-top {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 28px;
+}
+
+.merch-drop-countdown {
+  display: flex;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(4px);
+}
+
+.merch-drop-countdown-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 52px;
+  border-right: 1px solid rgba(255, 255, 255, 0.55);
+}
+
+.merch-drop-countdown-cell:last-child {
+  border-right: 0;
+}
+
+.merch-drop-countdown-num {
+  font-family: 'Anton', 'Poppins', sans-serif;
+  font-weight: 400;
+  font-size: 26px;
+  letter-spacing: 1px;
+  color: #fff;
+  text-align: center;
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.55);
+}
+
+.merch-drop-countdown-label {
+  font-family: 'Poppins', sans-serif;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #fff;
+  text-align: center;
+  padding: 6px 12px;
+}
+
+.merch-drop-soon-strip {
+  background: var(--accent, #eef0e4);
+  padding: clamp(14px, 3vw, 24px) 16px;
+  text-align: center;
+}
+
+.merch-drop-soon-strip span {
+  display: inline-block;
+  font-family: 'Anton', 'Poppins', sans-serif;
+  text-transform: uppercase;
+  font-size: clamp(32px, 8vw, 84px);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: #0f0f11;
+}
+
+.merch-drop-price-text {
+  display: inline-block;
+  font-family: 'Anton', 'Poppins', sans-serif;
+  text-transform: uppercase;
+  font-size: clamp(9px, 2.6vw, 34px) !important;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: #0f0f11;
+  white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+  .merch-drop-banner-top { padding: 10px; gap: 6px; align-items: flex-end; }
+
+  .merch-drop-countdown-cell { min-width: 24px; }
+
+  .merch-drop-countdown-num { font-size: 11px; padding: 4px 4px; letter-spacing: 0.3px; }
+
+  .merch-drop-countdown-label { font-size: 6px; padding: 3px 4px; letter-spacing: 0.3px; }
+
+  .merch-drop-soon-strip { padding: 12px 10px; }
+}
+
+@media (max-width: 380px) {
+  .merch-drop-banner-top { padding: 8px; gap: 4px; }
+
+  .merch-drop-countdown-cell { min-width: 20px; }
+
+  .merch-drop-countdown-num { font-size: 9px; padding: 3px 3px; letter-spacing: 0; }
+
+  .merch-drop-countdown-label { font-size: 5px; padding: 2px 3px; letter-spacing: 0; }
+}
+
+.screenshot-upload-input{
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.screenshot-upload-trigger{
+  padding-right: 60px;
+}
+
+.screenshot-upload-info{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.screenshot-upload-info span{
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.screenshot-upload-thumb{
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  object-fit: cover;
+  border: 1px solid rgba(255,255,255,0.35);
+}
+
+.screenshot-upload-remove{
+  position: absolute;
+  top: 50%;
+  right: 28px;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: transparent;
+  color: var(--text-dimmer, #9a9aa5);
+  cursor: pointer;
+}
+
+.screenshot-upload-remove:hover{
+  color: var(--red, #ef6a5f);
+}
+
+.screenshot-upload-remove .material-icons-round{
+  font-size: 18px;
+}
+
+.merch-instructions-box{
+  border: 1px solid rgba(255,255,255,0.35);
+  background: linear-gradient(rgba(255,255,255,0.03), rgba(255,255,255,0.03)), var(--bg);
+  padding: 18px 22px;
+  margin-bottom: 22px;
+}
+
+.merch-instructions-title{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text, #fff);
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.01em;
+  margin-bottom: 10px;
+}
+
+.merch-instructions-title .material-icons-round{
+  font-size: 18px;
+}
+
+.merch-instructions-list{
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.merch-instructions-list li{
+  color: var(--text-dimmer, #9a9aa5);
+  font-family: 'Poppins', sans-serif;
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.merch-form-row{
+  display: flex;
+  align-items: stretch;
+  gap: 22px;
+}
+
+.merch-form-card{
+  flex: 1 1 62%;
+  min-width: 0;
+}
+
+.merch-payment-box{
+  flex: 0 0 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  border: 1px solid rgba(255,255,255,0.35);
+  background: linear-gradient(rgba(255,255,255,0.03), rgba(255,255,255,0.03)), var(--bg);
+  padding: 24px;
+}
+
+.merch-price-text{
+  margin: 0;
+  text-align: center;
+  color: var(--text, #fff);
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+}
+
+.merch-qr-frame{
+  width: 190px;
+  height: 190px;
+  border-radius: 10px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex: 0 0 auto;
+}
+
+.merch-qr-frame img{
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.merch-upi-text{
+  margin: 0;
+  text-align: center;
+  color: var(--text, #fff);
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 13.5px;
+  letter-spacing: 0.01em;
+}
+
+.merch-upi-text span{
+  color: var(--text-dimmer, #9a9aa5);
+  font-weight: 500;
+}
+
+.merch-upi-copy{
+  cursor: pointer;
+}
+
+.merch-upi-copy:hover span, .merch-upi-copy:focus-visible span{
+  color: var(--text, #fff);
+}
+
+.merch-upi-copy:focus-visible{
+  outline: none;
+}
+
+.size-chart-trigger{
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.25);
+  background: transparent;
+  color: var(--text-dimmer, #9a9aa5);
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 10.5px;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  flex: none;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.size-chart-trigger .material-icons-round{ font-size: 13px; }
+
+.size-chart-trigger:hover,
+.size-chart-trigger:focus-visible{
+  color: var(--text, #fff);
+  border-color: rgba(255,255,255,0.5);
+}
+
+.size-chart-overlay{
+  position: fixed;
+  inset: 0;
+  background: rgba(6,6,8,0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 9999;
+  opacity: 0;
+  overflow: hidden;
+  transition: opacity 0.26s ease;
+}
+
+.size-chart-overlay.is-visible{
+  opacity: 1;
+}
+
+.size-chart-modal{
+  position: relative;
+  box-sizing: border-box;
+  max-width: 1000px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: var(--bg, #0b0b0d);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 12px;
+  padding: 16px 16px 16px 16px;
+  transform: scale(0.92) translateY(10px);
+  opacity: 0;
+  transition: transform 0.28s cubic-bezier(0.34, 1.4, 0.64, 1), opacity 0.24s ease;
+}
+
+.size-chart-overlay.is-visible .size-chart-modal{
+  transform: scale(1) translateY(0);
+  opacity: 1;
+}
+
+.size-chart-img{
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  display: block;
+  background: #fff;
+  margin-top: 24px;
+}
+
+.size-chart-close{
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: #fff;
+  color: #0b0b0d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.35);
+  z-index: 2;
+}
+
+.size-chart-close .material-icons-round{ font-size: 18px; }
+
+@media (max-width: 560px) {
+  .size-chart-trigger{ margin-left: 0; margin-top: 6px; }
+
+  .size-chart-modal{ padding: 12px; }
+}
+
+@media (max-width: 860px) {
+  .merch-form-row{
+    flex-direction: column;
+  }
+
+  .merch-payment-box{
+    flex: 1 1 auto;
+    width: 100%;
+    order: -1;   /* moves it above the form on mobile only */
+  }
+}
+
+@media (max-width: 560px) {
+  .screenshot-upload-trigger{ padding-right: 52px; }
+
+  .screenshot-upload-remove{ right: 12px; }
+
+  .merch-form-row{ gap: 14px; }
+
+  .merch-payment-box{ padding: 18px; }
+
+  .merch-qr-frame{ width: 150px; height: 150px; }
+}
+
+/* ── Merchandise Form Layout & Elements ── */
+.shell-merch {
+  max-width: 1400px;
+}
+
+.merch-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.merch-icon-circle {
+  width: 52px;
+  height: 52px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 0 16px;
+  color: #fff;
+}
+
+.merch-icon-circle .material-icons-round { font-size: 24px; }
+
+.merch-heading {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 800;
+  font-size: 38px;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--text, #f4f4f6);
+  margin: 0;
+}
+
+.merch-outer-card {
+  width: 100%;
+  border-radius: 0;
+  border: 1px solid rgba(255,255,255,0.35);
+  background: rgba(255,255,255,0.015);
+  padding: 22px;
+}
+
+.merch-card {
+  width: 100%;
+  border-radius: 0;
+  background: var(--bg);
+  border: 1px solid rgba(255,255,255,0.35);
+  overflow: visible;
+}
+
+.merch-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  border-radius: 0;
+}
+
+.merch-detail-item {
+  border-top: 1px solid rgba(255,255,255,0.35);
+}
+
+.merch-detail-item:first-child {
+  border-top: none;
+}
+
+.merch-detail-label {
+  width: 34%;
+  vertical-align: middle;
+  padding: 18px 28px;
+  background: rgba(255,255,255,0.035);
+  color: var(--text, #f4f4f6);
+  font-family: 'Stara-Medium', 'Stara', 'Poppins', sans-serif;
+  font-weight: 500;
+  font-size: 13.5px;
+  letter-spacing: 0.02em;
+  border-right: 1px solid rgba(255,255,255,0.35);
+}
+
+.merch-detail-value {
+  vertical-align: middle;
+  background: rgba(255,255,255,0.015);
+}
+
+.merch-detail-input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 18px 28px;
+  color: var(--text, #fff);
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  outline: none;
+}
+
+.merch-detail-input::placeholder { color: var(--text-dimmer, #9a9aa5); }
+
+.merch-detail-value:focus-within { background: rgba(255,255,255,0.045); }
+
+.merch-field-error {
+  margin: 0;
+  padding: 0 28px 14px;
+  color: var(--red, #ef6a5f);
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+}
+
+.merch-input-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.merch-input-row .merch-detail-input {
+  flex: 1 1 auto;
+  min-width: 120px;
+  width: auto;
+}
+
+.merch-inline-status {
+  flex: 0 0 auto;
+  padding: 0 28px 0 10px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.merch-inline-status--taken { color: var(--red, #ef6a5f); }
+
+.merch-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.merch-detail-value--select {
+  position: relative;
+}
+
+.merch-upload-dropdown {
+  position: relative;
+  width: 100%;
+}
+
+.merch-upload-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 18px 28px;
+  color: var(--text, #fff);
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  text-align: left;
+  outline: none;
+  cursor: pointer;
+}
+
+.merch-upload-placeholder {
+  color: var(--text-dimmer, #9a9aa5);
+}
+
+.merch-upload-chevron {
+  font-size: 18px;
+  line-height: 1;
+  flex: 0 0 auto;
+  color: var(--text-dimmer, #9a9aa5);
+}
+
+.merch-outer-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 20px;
+}
+
+.merch-next-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 26px;
+  border-radius: 999px;
+  border: none;
+  background: #fff;
+  color: #0b0b0d;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.merch-next-btn:hover { opacity: 0.85; }
+.merch-next-btn .material-icons-round { font-size: 18px; }
+.merch-next-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+.merch-next-btn:disabled:hover { opacity: 0.35; }
+
+.merch-submitted-msg {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 26px;
+  border-radius: 999px;
+  background: var(--green-bg, rgba(116,224,138,0.15));
+  color: var(--green, #74e08a);
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.merch-submitted-msg .material-icons-round { font-size: 18px; }
+
+.merch-submit-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.merch-submit-error {
+  padding: 0;
+  margin: 0;
+  text-align: right;
+}
+
+@media (max-width: 560px) {
+  .merch-heading { font-size: 26px; }
+  .merch-table, .merch-table tbody { display: block; width: 100%; }
+  .merch-detail-item { display: block; width: 100%; }
+  .merch-detail-label,
+  .merch-detail-value { display: block; width: 100%; }
+  .merch-detail-label {
+    padding: 0.75rem 1rem;
+    font-size: 0.75rem;
+    border-right: none;
+    border-bottom: 1px solid rgba(255,255,255,0.35);
+  }
+  .merch-detail-input,
+  .merch-upload-trigger { padding: 0.85rem 1rem; }
+  .merch-field-error { padding: 0 1rem 0.85rem; }
+  .merch-inline-status { padding: 4px 1rem 0; flex-basis: 100%; }
+  .merch-outer-card { padding: 14px; }
+  .merch-next-btn { padding: 11px 20px; font-size: 13px; }
+}
+

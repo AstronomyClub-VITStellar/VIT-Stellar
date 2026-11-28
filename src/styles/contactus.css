@@ -1,0 +1,531 @@
+/* Contact Us section: credits block + starry-mountain banner (adapted from ACM-VIT).
+   Classes are prefixed `contactus-` so they cannot clash with the rest of the site. */
+@font-face {
+  font-family: "PolySans Bulky Wide";
+  src: url("/assets/fonts/PolySansTrial-BulkyWide.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+.contactus-art { display: flex; width: 100%; justify-content: center; align-items: flex-end; pointer-events: none; }
+.contactus-art { position: relative; z-index: 2; }
+
+.contactus-art {
+  position: relative;
+  isolation: isolate;
+  background: #020308;
+  overflow: visible;
+  box-shadow:
+    inset 4rem 0 5rem rgba(2, 3, 8, 0.86),
+    inset -4rem 0 5rem rgba(2, 3, 8, 0.86);
+}
+
+.contactus-art::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 6;
+  height: clamp(5rem, 7vw, 7.5rem);
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    #020308 0%,
+    rgba(2, 3, 8, 0.9) 32%,
+    rgba(2, 3, 8, 0.42) 68%,
+    rgba(2, 3, 8, 0) 100%
+  );
+}
+
+.contactus-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      to right,
+      rgba(2, 3, 8, 0.96) 0%,
+      rgba(2, 3, 8, 0.72) 3.5%,
+      rgba(2, 3, 8, 0) 14%,
+      rgba(2, 3, 8, 0) 86%,
+      rgba(2, 3, 8, 0.72) 96.5%,
+      rgba(2, 3, 8, 0.96) 100%
+    ),
+    linear-gradient(to bottom, rgba(2, 3, 8, 0.72) 0%, rgba(2, 3, 8, 0) 18%);
+}
+
+.contactus-scene {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 1821 / 1024;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.74) 4%,
+    #000 11%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.74) 4%,
+    #000 11%
+  );
+}
+
+.contactus-bg,
+.contactus-fg {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  user-select: none;
+}
+
+.contactus-bg {
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  object-fit: fill;
+  filter: saturate(1.06) contrast(1.04);
+}
+
+.contactus-fg {
+  left: 0;
+  right: 0;
+  z-index: 4;
+  width: 100%;
+  object-fit: fill;
+  filter: saturate(1.06) contrast(1.04);
+}
+
+.contactus-motion {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.contactus-motion::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      circle at 18% 18%,
+      rgba(255, 214, 228, 0.16),
+      transparent 16%
+    ),
+    radial-gradient(
+      circle at 72% 12%,
+      rgba(214, 110, 140, 0.13),
+      transparent 18%
+    );
+  mix-blend-mode: screen;
+  opacity: 0.7;
+  animation: contactus-breathe 9s ease-in-out infinite alternate;
+}
+
+.contactus-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.95;
+}
+
+.contactus-tagline {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(1rem, 3.1vw, 3rem);
+  z-index: 5;
+  transform: translateX(-50%);
+  margin: 0;
+  color: rgba(255, 255, 255, 0.88);
+  font-family: "PolySans Bulky Wide", "PolySans Trial", sans-serif;
+  font-size: clamp(0.72rem, 1.45vw, 1.35rem);
+  font-stretch: expanded;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  text-align: center;
+  text-shadow:
+    0 2px 10px rgba(0, 0, 0, 0.8),
+    0 0 18px rgba(255, 255, 255, 0.28);
+  white-space: nowrap;
+}
+
+@keyframes contactus-breathe {
+  from {
+    opacity: 0.36;
+  }
+  to {
+    opacity: 0.82;
+  }
+}
+
+@media (max-width: 767px) {
+  .contactus-tagline {
+    bottom: clamp(0.85rem, 4vw, 1.4rem);
+    font-size: clamp(0.68rem, 2.7vw, 1rem);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1280px) {
+  .contactus-art::before {
+    top: 0;
+    height: clamp(4.5rem, 5.6vw, 6rem);
+  }
+
+  .contactus-scene {
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba(0, 0, 0, 0.82) 3%,
+      #000 8%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba(0, 0, 0, 0.82) 3%,
+      #000 8%
+    );
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1280px) {
+  .contactus-art {
+    max-height: clamp(20rem, 42vw, 30rem);
+  }
+
+  .contactus-scene {
+    height: clamp(20rem, 42vw, 30rem);
+    aspect-ratio: auto;
+  }
+
+  .contactus-tagline {
+    bottom: clamp(0.8rem, 2.4vw, 1.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contactus-motion::before,
+  .contactus-canvas {
+    animation: none;
+  }
+
+  .contactus-canvas {
+    opacity: 0.35;
+  }
+}
+
+/* ── Stellar override: match the reference banner crop (wide, short ≈ 2.7:1) ──
+   Sizes are in vw so the wordmark / tagline scale with the banner width.
+   Phones (<768px) keep the taller original layout above. */
+@media (min-width: 768px) {
+  .contactus-art {
+    max-height: none;
+  }
+
+  .contactus-art .contactus-scene {
+    height: auto;
+    aspect-ratio: 1918 / 706;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.82) 4%, #000 12%);
+    mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.82) 4%, #000 12%);
+  }
+
+  .contactus-art .contactus-tagline {
+    bottom: 3.2%;
+    font-size: 1.3vw;
+  }
+}
+
+/* ── Stellar wordmark: the hero title image instead of text ── */
+.contactus-word {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  z-index: 2;
+  width: 72vw;
+  max-width: none;
+  height: auto;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  user-select: none;
+  filter: brightness(1.28) contrast(1.05) drop-shadow(0 0 36px rgba(255, 205, 220, 0.25));
+}
+
+@media (min-width: 768px) {
+  .contactus-art .contactus-word {
+    top: 54%;
+    width: 38vw;
+  }
+}
+
+/* ── Credits block: black area directly above the starry banner ──────────
+   Same font as the "Look Up. Think Beyond." tagline (PolySans Bulky Wide). */
+.contactus-wrap {
+  position: relative;
+  width: 100%;
+  background: transparent; /* let the page / starfield show through at the top */
+}
+
+.contactus-credits {
+  position: relative;
+  isolation: isolate;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1.75rem, 4vw, 4.25rem);
+  padding: clamp(6rem, 11vw, 11rem) 1.25rem clamp(2.5rem, 5vw, 5rem);
+  text-align: center;
+  background: linear-gradient(
+    to bottom,
+    rgba(2, 3, 8, 0) 0%,
+    rgba(2, 3, 8, 0.35) 12%,
+    rgba(3, 4, 9, 0.75) 28%,
+    #05050a 48%,
+    #020308 100%
+  );
+}
+
+/* faint dot grid that fades out downwards */
+.contactus-credits::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1.3px);
+  background-size: 9px 9px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 35%, transparent 90%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 35%, transparent 90%);
+}
+
+.contactus-credits-text {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75em;
+  color: rgba(255, 255, 255, 0.9);
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.contactus-socials {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(1.1rem, 2.6vw, 2.9rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contactus-socials a,
+.contactus-socials button {
+  display: grid;
+  place-items: center;
+  color: #8d8b82;               /* muted grey */
+  transition: color 0.2s ease;  /* colour only: no lift */
+}
+
+.contactus-socials button {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.contactus-socials a:hover,
+.contactus-socials a:focus-visible,
+.contactus-socials button:hover,
+.contactus-socials button:focus-visible {
+  color: #fff;
+}
+
+/* "Email Copied!" pops up out of the email icon like a speech bubble */
+.contactus-copied {
+  position: absolute;
+  bottom: calc(100% + 14px);
+  left: 50%;
+  z-index: 5;
+  padding: 0.5em 0.95em;
+  border-radius: 999px;
+  background: #fff;
+  color: #05050a;
+  font-size: clamp(0.72rem, 0.95vw, 0.9rem);
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.55), 0 0 18px rgba(255, 255, 255, 0.18);
+  pointer-events: none;
+
+  /* hidden state: squished down into the icon */
+  opacity: 0;
+  transform: translate(-50%, 14px) scale(0.2);
+  transform-origin: 50% 100%;
+  transition:
+    transform 0.25s ease,
+    opacity 0.2s ease;
+}
+
+/* little tail pointing at the icon */
+.contactus-copied::after {
+  content: "";
+  position: absolute;
+  top: calc(100% - 5px);
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  background: #fff;
+  border-radius: 2px;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.contactus-socials button.is-copied { color: #fff; }
+.contactus-socials button.is-copied .contactus-copied {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+  transition:
+    transform 0.5s cubic-bezier(0.34, 1.7, 0.64, 1),
+    opacity 0.15s ease;
+}
+
+/* the envelope itself gives a quick "pop" */
+.contactus-socials button.is-copied svg {
+  animation: contactus-pop 0.5s cubic-bezier(0.34, 1.7, 0.64, 1);
+}
+
+@keyframes contactus-pop {
+  0%   { transform: scale(1) rotate(0); }
+  35%  { transform: scale(1.35) rotate(-12deg); }
+  70%  { transform: scale(0.92) rotate(6deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contactus-copied,
+  .contactus-socials button.is-copied .contactus-copied { transition: opacity 0.15s ease; }
+  .contactus-socials button.is-copied svg { animation: none; }
+}
+
+.contactus-socials svg {
+  width: clamp(1.4rem, 2.3vw, 2.4rem);
+  height: clamp(1.4rem, 2.3vw, 2.4rem);
+  display: block;
+}
+
+.contactus-heart {
+  width: 1.3em;
+  height: auto;
+  flex: none;
+}
+
+/* ── Contact Us box ─────────────────────── */
+.contactus-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  font-family: 'Poppins', sans-serif;
+  text-align: left;
+}
+
+.contactus-heading {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 1.25rem;
+}
+
+.contactus-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 340px;
+  box-sizing: border-box;
+  background: #19191c;
+  border: 1px solid #333336;
+  border-radius: 20px;
+  padding: 16px;
+}
+
+.contactus-input {
+  box-sizing: border-box;
+  background: #242427;
+  border: 1px solid #38383b;
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  color: #fff;
+  outline: none;
+  width: 100%;
+  transition: border-color 0.15s;
+}
+.contactus-input::placeholder { color: rgba(255, 255, 255, 0.4); }
+.contactus-input:focus { border-color: #a78bd6; }
+.contactus-input:-webkit-autofill,
+.contactus-input:-webkit-autofill:hover,
+.contactus-input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #fff;
+  -webkit-box-shadow: 0 0 0 1000px #242427 inset;
+  caret-color: #fff;
+}
+
+.contactus-chat-wrap { position: relative; display: flex; align-items: center; width: 100%; }
+.contactus-chat-input {
+  box-sizing: border-box;
+  flex: 1;
+  background: #242427;
+  border: 1px solid #38383b;
+  border-radius: 10px;
+  padding: 12px 52px 12px 16px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  color: #fff;
+  outline: none;
+  width: 100%;
+  transition: border-color 0.15s;
+}
+.contactus-chat-input::placeholder { color: rgba(255, 255, 255, 0.4); }
+.contactus-chat-input:focus { border-color: rgba(255, 255, 255, 0.3); }
+.contactus-chat-send {
+  position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+  width: 34px; height: 34px;
+  padding: 0;
+  border-radius: 10px; border: none;
+  background: #a78bd6; color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: opacity 0.15s;
+}
+.contactus-chat-send:hover { opacity: 0.85; }
+.contactus-chat-send:disabled { opacity: 0.5; cursor: default; }
+
+.contactus-error {
+  font-size: 12px; color: #ef6a5f;
+  background: rgba(239, 106, 95, 0.08);
+  border: 1px solid rgba(239, 106, 95, 0.4);
+  padding: 8px 10px; border-radius: 8px;
+}
+.contactus-success {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: rgba(255, 255, 255, 0.75);
+  padding: 8px 0; max-width: 340px;
+}

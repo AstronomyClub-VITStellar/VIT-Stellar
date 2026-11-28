@@ -1,0 +1,379 @@
+/* Hero section */
+
+.hero{ padding: 30px 0 0px; overflow: hidden; }
+
+.stellar-hero-outer{
+  position: relative;
+  width: 100%;
+  height: 760px; 
+  overflow: hidden;
+}
+
+.stellar-hero-canvas{
+  position: absolute;
+  left: 50%;
+  top: -60px;
+  width: 2000px;
+  height: 1060px;
+  transform: translateX(-50%) scale(0.75);
+  transform-origin: top center;
+}
+
+.stellar-hero-canvas * { position: absolute; }
+
+.stellar-hero-canvas .hero-office-heading {
+  left: 723px;
+  top: 358px;
+  width: 554px;
+  margin: 0;
+  text-align: center;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  font-size: 27px;
+  letter-spacing: 0.5px;
+  color: rgba(255,255,255,0.75);
+  pointer-events: none;
+}
+
+.stellar-hero-canvas .hero-title {
+  left: 612px;
+  top: 383px;
+  width: 776px;
+  height: 353px;
+  object-fit: contain;
+  pointer-events: none;
+  mix-blend-mode: screen; 
+}
+
+.stellar-hero-canvas .hero-word-astronomy {
+  left: 640px;
+  top: 720px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 27px;
+  color: #fff;
+  letter-spacing: 1.4px;
+  white-space: nowrap;
+}
+
+.stellar-hero-canvas .hero-word-club {
+  left: 1235px;
+  top: 720px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 27px;
+  color: #fff;
+  letter-spacing: 1.4px;
+  white-space: nowrap;
+}
+
+.stellar-hero-canvas .hero-words-row {
+  display: contents; 
+}
+
+.stellar-hero-canvas .hero-centerpiece {
+  left: 175px;
+  top: 330px;
+  width: 1686px;
+  height: 804px;
+  pointer-events: none;
+}
+
+.stellar-hero-canvas .hero-centerpiece img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: bottom;
+  max-width: none;
+}
+
+.stellar-hero-canvas .deco-blackhole {
+  right: 95px;
+  top: 360px;
+  width: 98px;
+  height: 115px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.stellar-hero-canvas .deco-blackhole img {
+  position: absolute;
+  left: 0;
+  top: -19.31%;
+  width: 100%;
+  height: 119.33%;
+  max-width: none;
+}
+
+.stellar-hero-canvas .label-blackhole {
+  left: 1806px;
+  top: 485px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  font-size: 20px;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.stellar-hero-canvas .deco-asteroid {
+  right: 320px;
+  top: 540px;
+  width: 106px;
+  height: 141px;
+  pointer-events: none;
+}
+
+.stellar-hero-canvas .deco-asteroid img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  max-width: none;
+}
+
+.stellar-hero-canvas .label-asteroid {
+  left: 1585px;
+  top: 685px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  font-size: 20px;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.stellar-hero-canvas .deco-moon {
+  left: 357px;
+  top: 590px;
+  width: 97px;
+  height: 97px;
+  pointer-events: none;
+}
+
+.stellar-hero-canvas .deco-moon img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: bottom;
+  max-width: none;
+}
+
+.stellar-hero-canvas .label-moon {
+  left: 380px;
+  top: 690px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  font-size: 20px;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.stellar-hero-canvas .deco-nebula {
+  left: 99px;
+  top: 347px;
+  width: 112px;
+  height: 136px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.stellar-hero-canvas .deco-nebula img {
+  position: absolute;
+  left: -9.43%;
+  top: -19.7%;
+  width: 113.76%;
+  height: 149.43%;
+  max-width: none;
+}
+
+.stellar-hero-canvas .label-nebula {
+  left: 60px;
+  top: 489px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  font-size: 20px;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.stellar-hero-canvas .deco-saturn {
+  right: 95px;
+  top: 780px;
+  width: 106px;
+  height: 107px;
+  pointer-events: none;
+}
+
+.stellar-hero-canvas .deco-saturn img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: bottom;
+  max-width: none;
+}
+
+.stellar-hero-canvas .label-saturn {
+  left: 1825px;
+  top: 890px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  font-size: 20px;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.stellar-hero-canvas .deco-artemis {
+  left: 99px;
+  top: 780px;
+  width: 109px;
+  height: 115px;
+  pointer-events: none;
+}
+
+.stellar-hero-canvas .deco-artemis img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: bottom;
+  max-width: none;
+}
+
+.stellar-hero-canvas .label-artemis {
+  left: 105px;
+  top: 900px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  font-size: 20px;
+  color: #fff;
+  white-space: nowrap;
+}
+
+@media (max-width: 1300px) {
+  .stellar-hero-outer{ height: 610px; }
+
+  .stellar-hero-canvas{ transform: translateX(-50%) scale(0.6); }
+}
+
+@media (max-width: 1024px) {
+  .stellar-hero-outer{ height: 460px; }
+
+  .stellar-hero-canvas{ transform: translateX(-50%) scale(0.46); }
+}
+
+@media (max-width: 768px) {
+  .hero{ padding: 112px 0 0px; }
+
+  .stellar-hero-outer{ height: 560px; }
+
+  .stellar-hero-canvas{ transform: translateX(-50%) scale(0.5); }
+
+  .stellar-hero-canvas .hero-office-heading {
+    left: 50%;
+    width: 776px;
+    transform: translateX(-50%);
+  }
+
+  .stellar-hero-canvas .hero-title {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .stellar-hero-canvas .hero-centerpiece {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .stellar-hero-canvas .hero-words-row {
+    display: flex;
+    position: absolute;
+    left: 50%;
+    top: 710px;
+    transform: translateX(-50%);
+    width: 776px;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 0 10px;
+    box-sizing: border-box;
+    white-space: nowrap;
+  }
+
+  .stellar-hero-canvas .hero-words-row .hero-word-astronomy,
+  .stellar-hero-canvas .hero-words-row .hero-word-club {
+    position: static;
+    left: auto;
+    top: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero{ padding: 102px 0 0; }
+
+  .stellar-hero-outer{ height: 440px; }
+
+  .stellar-hero-canvas{ transform: translateX(-50%) scale(0.4); }
+}
+
+.stellar-hero-planets-mobile { display: none; }
+
+@media (max-width: 768px) {
+  .stellar-hero-canvas .deco-blackhole, .stellar-hero-canvas .deco-asteroid,
+  .stellar-hero-canvas .deco-moon,      .stellar-hero-canvas .deco-nebula,
+  .stellar-hero-canvas .deco-saturn,    .stellar-hero-canvas .deco-artemis,
+  .stellar-hero-canvas .label-blackhole, .stellar-hero-canvas .label-asteroid,
+  .stellar-hero-canvas .label-moon,      .stellar-hero-canvas .label-nebula,
+  .stellar-hero-canvas .label-saturn,    .stellar-hero-canvas .label-artemis {
+    display: none !important;
+  }
+
+  .stellar-hero-planets-mobile {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px 12px;
+    padding: 12px 20px 28px;
+  }
+
+  .stellar-hero-planets-mobile .shp-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+  }
+
+  .stellar-hero-planets-mobile .shp-img {
+    width: 74px;
+    height: 74px;
+    overflow: hidden;
+    background: #111;
+    flex-shrink: 0;
+  }
+
+  .stellar-hero-planets-mobile .shp-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .stellar-hero-planets-mobile .shp-label {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    font-size: 12px;
+    color: #fff;
+    line-height: 1.3;
+  }
+}
+
+@media (max-width: 480px) {
+  .stellar-hero-planets-mobile { gap: 18px 8px; padding: 8px 14px 24px; }
+
+  .stellar-hero-planets-mobile .shp-img { width: 62px; height: 62px; }
+
+  .stellar-hero-planets-mobile .shp-label { font-size: 11px; }
+}

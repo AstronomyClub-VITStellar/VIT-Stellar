@@ -1,0 +1,342 @@
+.pj-s {
+  --height: 100svh;
+  /* #projects links land this far above the section so the heading clears the header */
+  scroll-margin-top: 49px;
+  position: relative;
+  height: var(--height);
+  background: transparent;   /* Stellar's starfield shows through */
+  color: #fff;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Division line along the top edge, same look as the Publications section's border-top.
+   A pseudo-element so it adds no height to the full-screen section. */
+.pj-s::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: var(--border, rgba(255, 255, 255, 0.1));
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* The sticky "stage" that stays on screen while the section scrolls */
+.pj-s__viewport {
+  position: sticky; top: 0; left: 0;
+  display: flex; flex-direction: column;
+  width: 100%; height: 100svh;
+  overflow: hidden;
+}
+
+.pj-s__heading {
+  flex: none;
+  margin: 0;
+  padding: 88px 24px 0;
+  text-align: center;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 800;
+  font-size: 44px;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+/* bottom margin lifts the cards' centre line so heading, cards and caption all fit */
+.pj-s__carousel {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin-bottom: 12svh;
+}
+
+.pj-s__carousel > .flex-carousel {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+}
+
+@media (max-width: 900px) {
+  .pj-s__heading { font-size: 32px; }
+}
+
+/* Phones: the section is as tall as its content instead of a full screen */
+@media (max-width: 768px) {
+  .pj-s { height: auto; }
+  .pj-s__viewport {
+    position: relative;
+    height: auto;
+    padding-bottom: 40px;
+  }
+  .pj-s__heading { padding-top: 72px; margin-bottom: 8px; }
+
+  /* Fallback height so the carousel can never collapse to 0px.
+     Projects.jsx overrides it with an exact, size-matched height. */
+  .pj-s__carousel {
+    flex: none;
+    height: 62vw;
+    min-height: 260px;
+    margin-bottom: 0;
+  }
+}
+
+@media (max-width: 576px) {
+  .pj-s__heading { padding-top: 72px; }
+}
+
+/* Description panel: slides in on the right once a project is opened */
+.pj-s__panel {
+  position: absolute;
+  top: 50%;
+  left: 56%;
+  width: min(440px, 36%);
+  z-index: 3;
+  transform: translate(24px, -50%);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.35s ease, visibility 0s linear 0.25s;
+}
+
+.pj-s__panel[data-open] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate(0, -50%);
+  /* wait for the card to finish sliding left */
+  transition: opacity 0.5s ease 0.35s, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.35s, visibility 0s;
+}
+
+.pj-s__panel-title {
+  margin: 0 0 14px;
+  font-weight: 700;
+  font-size: 36px;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: #fff;
+}
+
+.pj-s__panel-desc {
+  margin: 0 0 28px;
+  font-size: 16px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.pj-s__panel-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pj-s__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 46px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: #fff;
+  color: #0b0b0f;
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.pj-s__btn:hover { background: rgba(255, 255, 255, 0.88);}
+
+.pj-s__btn-icon { font-size: 18px; }
+
+.pj-s__icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  color: #fff;
+  text-decoration: none;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+.pj-s__icon-btn:hover {
+  border-color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+@media (max-width: 900px) {
+  .pj-s__panel-title { font-size: 30px; }
+}
+
+/* Phones: no room beside the card, so the panel sits under it */
+@media (max-width: 768px) {
+  .pj-s__panel--stacked {
+    position: relative;
+    top: auto; left: auto;
+    width: auto;
+    margin: 0 24px;
+    max-height: 0;
+    overflow: hidden;
+    text-align: center;
+    transform: translateY(12px);
+    transition: opacity 0.25s ease, transform 0.35s ease, max-height 0.35s ease, visibility 0s linear 0.35s;
+  }
+  .pj-s__panel--stacked[data-open] {
+    max-height: 420px;
+    padding-top: 28px;
+    transform: translateY(0);
+    transition: opacity 0.5s ease 0.3s, transform 0.5s ease 0.3s, max-height 0.5s ease, visibility 0s;
+  }
+  .pj-s__panel--stacked .pj-s__panel-title { font-size: 26px; margin-bottom: 10px; }
+  .pj-s__panel--stacked .pj-s__panel-desc { font-size: 15px; margin-bottom: 20px; }
+  .pj-s__panel--stacked .pj-s__panel-actions { justify-content: center; }
+}
+
+/* FlexCarousel (from ECHO portfolio) */
+.flex-carousel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: auto;
+  outline: none;
+}
+
+.flex-carousel[data-hover='open'] {
+  cursor: zoom-in;
+}
+
+.flex-carousel[data-hover='close'] {
+  cursor: zoom-out;
+}
+
+.flex-carousel[data-dragging] {
+  cursor: grabbing;
+}
+
+.flex-carousel:focus-visible {
+  box-shadow: inset 0 0 0 2px rgba(128, 128, 140, 0.55);
+}
+
+.flex-carousel__caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(50% + var(--flex-carousel-half) * var(--flex-carousel-lift, 1) + 22px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 0 16px;
+  pointer-events: none;
+  text-align: center;
+  transform: translateX(var(--flex-carousel-shift, 0px));
+  animation: flex-carousel-reveal 900ms ease both;
+}
+
+.flex-carousel__title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 100%;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.35;
+  animation: flex-carousel-title 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flex-carousel__subtitle {
+  font-weight: 400;
+  opacity: 0.6;
+}
+
+.flex-carousel__count {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 12px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.5;
+  transition: opacity 400ms ease;
+}
+
+.flex-carousel__count[data-hidden] {
+  opacity: 0;
+}
+
+.flex-carousel__digits {
+  display: inline-flex;
+}
+
+.flex-carousel__digit {
+  display: inline-block;
+  height: 1em;
+  overflow: hidden;
+}
+
+.flex-carousel__reel {
+  display: flex;
+  flex-direction: column;
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flex-carousel__reel span {
+  height: 1em;
+}
+
+.flex-carousel__slash {
+  opacity: 0.6;
+}
+
+.flex-carousel__live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@keyframes flex-carousel-title {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes flex-carousel-reveal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flex-carousel__caption,
+  .flex-carousel__title {
+    animation: none;
+  }
+
+  .flex-carousel__reel {
+    transition: none;
+  }
+}
