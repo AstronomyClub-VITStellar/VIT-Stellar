@@ -25,7 +25,7 @@ export const About = {
       "/assets/events/Aerovate.webp",
       "/assets/gallery/stellar-7.webp",
       "/assets/events/Cosmic Walk 4.0.webp",
-      "/assets/gallery/3.webp",
+      "/assets/gallery/stellar-9.webp",
       "/assets/gallery/stellar-1.webp",
       "/assets/gallery/stellar-2.webp",
       "/assets/gallery/stellar-3.webp",
