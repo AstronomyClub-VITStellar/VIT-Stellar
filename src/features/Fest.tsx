@@ -25,7 +25,7 @@ gsap.registerPlugin(ScrollTrigger);
 // e.g. 19 SEPT 05:00 PM for the example above. Times are treated as IST so the
 // switch happens at the same moment for every visitor, whatever their timezone.
 // ---------------------------------------------------------------------------
-const FEST_YEAR = 2026;
+const FEST_YEAR = 2027;
 const FEST_TZ_OFFSET = '+05:30';
 const FEST_MONTHS = {
   JAN: 1, FEB: 2, MAR: 3, APR: 4, MAY: 5, JUN: 6,
@@ -1545,12 +1545,12 @@ function FestContent() {
 
               <div className="fest-premier-info-row">
                 <div className="fest-premier-info-cell">
-                  <Icon name="schedule" />
-                  <span>{Fest.events[activeEvent].time}</span>
-                </div>
-                <div className="fest-premier-info-cell">
                   <Icon name="calendar_month" />
                   <span>{Fest.events[activeEvent].date}</span>
+                </div>
+                <div className="fest-premier-info-cell">
+                  <Icon name="schedule" />
+                  <span>{Fest.events[activeEvent].time}</span>
                 </div>
                 <div className="fest-premier-info-cell">
                   <Icon name="groups" />

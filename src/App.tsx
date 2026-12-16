@@ -44,7 +44,7 @@ export default function App() {
                 <MerchandiseSection />
                 <FestSection />
                 <RecruitmentsSection />
-                {/* <BoardApplication /> */}
+                <BoardApplication />
                 <EventsSection />
                 {/* <ProjectsSection /> */}
                 <PublicationsSection />

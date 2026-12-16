@@ -20,9 +20,10 @@ export const BoardApplication = {
     "Publicity & Marketing Head",
   ],
   preferredInterviewDates: [
-    "20 January 2027",
-    "21 January 2027",
-    "22 January 2027",
+    "23 December 2026",
+    "24 December 2026",
+    "25 December 2026",
+    "26 December 2026",
   ],
   experienceFields: [
     { id: "eventsManaged", label: "What events in the past year have you helped in managing?" },
