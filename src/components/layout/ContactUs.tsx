@@ -12,7 +12,7 @@ import { initStarCanvas } from '@/lib/StarCanvas';
  */
 
 // ── Edit these ────────────────────────────────────────────────────────────
-const COPYRIGHT_TEXT = '© 2026 VIT Stellar. All rights reserved.';
+const COPYRIGHT_TEXT = `© ${new Date().getFullYear()} VIT Stellar. All rights reserved.`;
 
 const EMAIL = 'astronomy@vit.ac.in';
 
