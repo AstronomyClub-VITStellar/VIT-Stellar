@@ -332,7 +332,7 @@ a[x-apple-data-detectors] { color: inherit !important; text-decoration: none !im
 
       <p style="margin:32px 0 0;text-align:center;font-size:12px">
         Look Up. Think Beyond.<br>
-        &copy; 2026 VIT Stellar. All rights reserved.
+        &copy; 2027 VIT Stellar. All rights reserved.
       </p>
 </div>
 </body></html>`;
