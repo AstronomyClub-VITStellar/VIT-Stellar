@@ -271,6 +271,10 @@ async function buildPdf(sections: Row[][], name: string, submittedAt: string): P
   return await pdf.saveAsBase64();
 }
 
+// Current year in India time (the server itself runs on UTC).
+const currentYear = () =>
+  new Date().toLocaleString('en-GB', { timeZone: 'Asia/Kolkata', year: 'numeric' });
+
 // ───────────────────────── Email ─────────────────────────
 // Email body font (the "Sans Serif" option in Gmail). The PDF has its own font setup further up.
 const FONT = "Arial,Helvetica,sans-serif";
@@ -332,7 +336,7 @@ a[x-apple-data-detectors] { color: inherit !important; text-decoration: none !im
 
       <p style="margin:32px 0 0;text-align:center;font-size:12px">
         Look Up. Think Beyond.<br>
-        &copy; 2027 VIT Stellar. All rights reserved.
+        &copy; ${currentYear()} VIT Stellar. All rights reserved.
       </p>
 </div>
 </body></html>`;
