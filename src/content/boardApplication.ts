@@ -23,7 +23,6 @@ export const BoardApplication = {
     "23 December 2026",
     "24 December 2026",
     "25 December 2026",
-    "26 December 2026",
   ],
   experienceFields: [
     { id: "eventsManaged", label: "What events in the past year have you helped in managing?" },
